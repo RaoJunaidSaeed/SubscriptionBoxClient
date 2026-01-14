@@ -10,6 +10,8 @@ import ProtectedRoute from './components/ProtectedRoute'; // New Import
 import Dashboard from './pages/Dashboard';
 import Inventory from './pages/Inventory';
 import Boxes from './pages/Boxes';
+import Cart from './pages/Cart';
+import AdminDashboard from './pages/AdminDashboard';
 
 const AxiosInterceptor = ({ children }) => {
   const { getToken } = useAuth();
@@ -50,19 +52,6 @@ const AxiosInterceptor = ({ children }) => {
 
   return children;
 };
-// const AxiosInterceptor = ({ children }) => {
-//   const { getToken } = useAuth();
-//   useEffect(() => {
-//     const interceptor = api.interceptors.request.use(async (config) => {
-//       const token = await getToken();
-//       if (token) config.headers.Authorization = `Bearer ${token}`;
-//       return config;
-//     });
-//     return () => api.interceptors.request.eject(interceptor);
-//   }, [getToken]);
-//   return children;
-// };
-
 function App() {
   return (
     <Router>
@@ -101,6 +90,8 @@ function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/inventory" element={<Inventory />} />
               <Route path="/boxes" element={<Boxes />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/admin" element={<AdminDashboard />} />
             </Route>
           </Routes>
         </div>
@@ -110,65 +101,3 @@ function App() {
 }
 
 export default App;
-
-// import React, { useEffect } from 'react';
-// import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-// import { Toaster } from 'react-hot-toast';
-// import { useAuth, SignIn, SignUp } from '@clerk/clerk-react';
-// import api from './api/axios';
-
-// // Import your components
-// import Navbar from './components/Navbar';
-// import ProtectedRoute from './components/ProtectedRoute'; // New Import
-// import Dashboard from './pages/Dashboard';
-// import Inventory from './pages/Inventory';
-// import Boxes from './pages/Boxes';
-
-// const AxiosInterceptor = ({ children }) => {
-//   const { getToken } = useAuth();
-//   useEffect(() => {
-//     const interceptor = api.interceptors.request.use(async (config) => {
-//       const token = await getToken();
-//       if (token) config.headers.Authorization = `Bearer ${token}`;
-//       return config;
-//     });
-//     return () => api.interceptors.request.eject(interceptor);
-//   }, [getToken]);
-//   return children;
-// };
-
-// function App() {
-//   return (
-//     <Router>
-//       <AxiosInterceptor>
-//         <div className="min-h-screen bg-slate-50">
-//           <Toaster position="top-center" />
-//           <Navbar />
-//           <Routes>
-//             <Route path="/" element={<Dashboard />} />
-//             <Route
-//               path="/inventory"
-//               element={
-//                 <ProtectedRoute>
-//                   <Inventory />
-//                 </ProtectedRoute>
-//               }
-//             />
-//             <Route
-//               path="/boxes"
-//               element={
-//                 <ProtectedRoute>
-//                   <Boxes />
-//                 </ProtectedRoute>
-//               }
-//             />
-//             <Route path="/sign-in/*" element={<SignIn />} />
-//             <Route path="/sign-up/*" element={<SignUp />} />
-//           </Routes>
-//         </div>
-//       </AxiosInterceptor>
-//     </Router>
-//   );
-// }
-
-// export default App;
